@@ -153,9 +153,9 @@ def main() -> None:
                      'brightness_std': bright_scores.std()})
 
     results = pd.DataFrame(rows)
-    results.to_csv('q3_results.csv', index=False)
-    plot_comparison(results, 'q3_accuracy_comparison.png')
-    print('\nSaved q3_results.csv and q3_accuracy_comparison.png')
+    results.to_csv('output/q3_results.csv', index=False)
+    plot_comparison(results, 'output/q3_accuracy_comparison.png')
+    print('\nSaved q3 results and plot to output/')
 
 
 if __name__ == '__main__':
