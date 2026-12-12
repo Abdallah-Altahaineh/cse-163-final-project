@@ -18,13 +18,13 @@ def method_row(star, dip_ms, audible, scaling="log", semitones=48,
             "drop_cents": drop, "dip_ms": dip_ms, "audible": audible}
 
 
-def test_load_best_method(folder):
+def test_load_best_method(tmp_path):
     """Only log / 48 semitones / 20 s rows are kept; audible is bool."""
     rows = [method_row(1, 200, True), method_row(2, 50, False),
             method_row(1, 200, True, scaling="linear"),
             method_row(1, 200, True, semitones=24),
             method_row(1, 100, True, duration=10)]
-    path = os.path.join(folder, "mc.csv")
+    path = os.path.join(tmp_path, "mc.csv")
     pd.DataFrame(rows).to_csv(path, index=False)
     best = rq2.load_best_method(path)
     assert len(best) == 2
@@ -74,8 +74,8 @@ def test_audibility_by_radius():
 
 
 def main():
-    with tempfile.TemporaryDirectory() as folder:
-        test_load_best_method(folder)
+    with tempfile.TemporaryDirectory() as tmp_path:
+        test_load_best_method(tmp_path)
     test_match_kois()
     test_best_single_cutoff()
     test_audibility_by_radius()
